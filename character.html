@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一年级语文上册 · 识字卡片</title>
+<style>
+:root{
+  --bg:#FFF6E9; --ink:#2E2A26; --sub:#8A7F74; --line:#F0E4D2;
+  --card:#FFFFFF; --shadow:0 6px 0 rgba(0,0,0,.06), 0 10px 24px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+/* ============ 顶部 ============ */
+header{
+  position:sticky; top:0; z-index:50;
+  background:linear-gradient(180deg,#FFF9F0 0%,#FFF6E9 100%);
+  border-bottom:2px dashed var(--line);
+  padding:14px 20px 12px;
+}
+.title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.title h1{font-size:24px;margin:0;letter-spacing:1px}
+.badge{
+  background:#FF8A3D;color:#fff;border-radius:999px;
+  padding:4px 12px;font-size:13px;font-weight:700;
+}
+.stats{color:var(--sub);font-size:13px}
+.bar{height:10px;background:#F2E6D5;border-radius:999px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFB03A,#FF6B9D);
+  border-radius:999px;transition:width .3s}
+.barlabel{font-size:12px;color:var(--sub);margin-top:4px}
+/* ============ 工具栏 ============ */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.chip{
+  border:2px solid transparent;background:#fff;color:var(--ink);
+  padding:6px 14px;border-radius:999px;font-size:14px;cursor:pointer;
+  box-shadow:0 2px 0 rgba(0,0,0,.05);font-weight:600;
+}
+.chip:hover{transform:translateY(-1px)}
+.chip.on{background:#2E2A26;color:#fff}
+.chip.g{background:#fff;border-color:currentColor}
+.search{
+  flex:1;min-width:160px;border:2px solid var(--line);background:#fff;
+  border-radius:999px;padding:7px 14px;font-size:14px;outline:none;
+}
+.search:focus{border-color:#FF8A3D}
+.btn{
+  border:none;background:#fff;border-radius:999px;padding:7px 14px;
+  font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.05);
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:#FF6B9D;color:#fff}
+.btn.act{background:#3D8BFF;color:#fff}
+/* ============ 网格 ============ */
+main{padding:18px 20px 60px;max-width:1400px;margin:0 auto}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));align-items:start}
+.group-title{
+  margin:26px 0 12px;font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px;
+}
+.group-title .dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.group-title small{color:var(--sub);font-weight:600;font-size:13px}
+/* ============ 卡片 ============ */
+.card{
+  background:var(--card);border-radius:20px;box-shadow:var(--shadow);
+  overflow:hidden;position:relative;transition:transform .15s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-3px)}
+.card .top{height:8px}
+.card .head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 0}
+.card .lesson{font-size:11px;color:var(--sub);font-weight:600;line-height:1.3}
+.card .star{
+  border:none;background:none;font-size:20px;cursor:pointer;line-height:1;
+  filter:grayscale(1) opacity(.45);transition:transform .2s;
+}
+.card .star:hover{transform:scale(1.25)}
+.card.done .star{filter:none}
+.card.done{opacity:.72}
+.py{
+  text-align:center;font-size:19px;color:#6B5F52;letter-spacing:1px;
+  margin:2px 0 4px;font-family:"Comic Sans MS","Arial Rounded MT Bold",Arial,sans-serif;
+}
+/* 田字格 / 米字格 */
+.box{
+  width:104px;height:104px;margin:0 auto;position:relative;
+  border:2.5px solid #E8743B;border-radius:6px;background:#FFFDF9;
+  display:flex;align-items:center;justify-content:center;
+}
+.box::before,.box::after{content:"";position:absolute;background:none}
+.box::before{left:50%;top:0;bottom:0;border-left:1px dashed #F2B79A}
+.box::after{top:50%;left:0;right:0;border-top:1px dashed #F2B79A}
+.box.mi::before{border-left-style:dashed}
+.box .diag{position:absolute;inset:0;pointer-events:none}
+.hz{
+  position:relative;z-index:2;font-size:70px;line-height:1;
+  font-family:"KaiTi","STKaiti","楷体","Kaiti SC",serif;
+  color:#1F1B17;user-select:none;
+}
+.card .emoji{text-align:center;font-size:26px;margin:6px 0 0;position:relative}
+.multi{
+  position:absolute;margin-left:6px;top:4px;
+  background:#FF6B9D;color:#fff;font-size:10px;font-weight:700;
+  border-radius:999px;padding:1px 6px;vertical-align:middle;
+}
+.mean{text-align:center;font-size:14px;color:#5C5148;margin:2px 12px 8px;font-weight:600}
+.words{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 10px}
+.words span{
+  background:#FFF3E2;border-radius:8px;padding:3px 9px;font-size:15px;font-weight:700;
+  font-family:"KaiTi","STKaiti","楷体",serif;
+}
+.sent{
+  margin:10px 12px 12px;padding:8px 10px;background:#F8FAFC;border-radius:12px;
+  font-size:13px;color:#4A4239;line-height:1.5;border-left:3px solid var(--c,#FF8A3D);
+}
+.foot{display:flex;align-items:center;justify-content:space-between;padding:0 12px 10px}
+.tag{font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:2px 8px}
+.tag.w{background:#18B99A}
+.spk{border:none;background:#F3F4F6;border-radius:8px;padding:3px 8px;cursor:pointer;font-size:13px}
+.spk:hover{background:#E5E7EB}
+/* ============ 自测模式 ============ */
+body.hide-py .py{color:transparent;text-shadow:0 0 12px #C9BBAE;cursor:pointer}
+body.hide-py .py:hover{color:#6B5F52;text-shadow:none}
+body.hide-hz .hz{color:transparent;text-shadow:0 0 14px #BFB3A6;cursor:pointer}
+body.hide-hz .hz:hover{color:#1F1B17;text-shadow:none}
+/* ============ 弹窗 ============ */
+.mask{
+  position:fixed;inset:0;background:rgba(46,42,38,.55);z-index:99;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.mask.show{display:flex}
+.big{
+  background:#fff;border-radius:28px;padding:26px 30px;max-width:380px;width:100%;
+  text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25);position:relative;
+}
+.big .close{position:absolute;right:16px;top:12px;border:none;background:none;font-size:24px;cursor:pointer;color:#aaa}
+.big .py{font-size:26px}
+.big .box{width:150px;height:150px;margin:8px auto}
+.big .hz{font-size:104px}
+.big .emoji{font-size:40px}
+.big .words span{font-size:19px;padding:5px 12px}
+.big .sent{font-size:16px;margin:14px 0}
+.big .mean{font-size:17px}
+.empty{text-align:center;color:var(--sub);padding:60px 0;font-size:16px}
+/* ============ 打印 ============ */
+@media print{
+  header,.toolbar,.no-print{display:none !important}
+  body{background:#fff}
+  main{padding:0;max-width:none}
+  .grid{grid-template-columns:repeat(4,1fr);gap:8mm}
+  .group-title{break-before:page;margin:0 0 6mm}
+  .group-title:first-child{break-before:auto}
+  .card{
+    box-shadow:none;border:1.5px dashed #C9BBAE;border-radius:10px;break-inside:avoid;
+    page-break-inside:avoid;opacity:1 !important;
+  }
+  .card:hover{transform:none}
+  .star,.spk{display:none}
+  .box{width:86px;height:86px}
+  .hz{font-size:58px}
+  .py{font-size:16px}
+  .sent{font-size:12px}
+  .words span{font-size:14px}
+  @page{size:A4;margin:8mm}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title">
+    <h1>📖 一年级语文上册 · 识字卡片</h1>
+    <span class="badge" id="totalBadge"></span>
+    <span class="stats" id="stats"></span>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="barlabel" id="barLabel"></div>
+
+  <div class="toolbar no-print">
+    <button class="chip on" data-filter="all">全部</button>
+    <button class="chip" data-filter="write">✍️ 要会写</button>
+    <span id="groupChips"></span>
+    <input class="search" id="search" placeholder="🔍 找一找：汉字 / 拼音 / 组词">
+    <button class="btn act" id="btnPy">🙈 藏拼音</button>
+    <button class="btn act" id="btnHz">🙈 藏汉字</button>
+    <button class="btn pri" id="btnRand">🎲 抽一张</button>
+    <button class="btn" id="btnPrint">🖨️ 打印</button>
+    <button class="btn" id="btnReset">↺ 清空打卡</button>
+  </div>
+</header>
+
+<main>
+  <div id="list"></div>
+  <div class="empty" id="empty" style="display:none">没有找到对应的卡片，换个词试试～</div>
+</main>
+
+<div class="mask" id="mask">
+  <div class="big" id="bigCard"></div>
+</div>
+
+<script>
+const DATA = [{"ch": "天", "py": "tiān", "emoji": "☀️", "mean": "头顶上的天空", "words": ["天空", "蓝天", "春天"], "sent": "今天天气真好。", "lessons": ["1 天地人"], "group": "识字·上", "color": "#FF8A3D", "strokes": 4}, {"ch": "地", "py": "dì / de", "emoji": "🌍", "mean": "脚下的土地", "words": ["大地", "土地", "慢慢地"], "sent": "小草从地里钻出来。", "lessons": ["1 天地人"], "group": "识字·上", "color": "#FF8A3D", "strokes": 0}, {"ch": "人", "py": "rén", "emoji": "🧑", "mean": "站着走路的人", "words": ["大人", "人们", "好人"], "sent": "马路上人很多。", "lessons": ["1 天地人"], "group": "识字·上", "color": "#FF8A3D", "strokes": 2}, {"ch": "你", "py": "nǐ", "emoji": "👋", "mean": "说话的对方", "words": ["你好", "你们"], "sent": "你好，很高兴认识你。", "lessons": ["1 天地人"], "group": "识字·上", "color": "#FF8A3D", "strokes": 7}, {"ch": "我", "py": "wǒ", "emoji": "🙋", "mean": "说话的自己", "words": ["我们", "自我"], "sent": "我是一年级的小学生。", "lessons": ["1 天地人"], "group": "识字·上", "color": "#FF8A3D", "strokes": 7}, {"ch": "他", "py": "tā", "emoji": "👦", "mean": "别的男孩", "words": ["他们", "他人"], "sent": "他是我的同桌。", "lessons": ["1 天地人"], "group": "识字·上", "color": "#FF8A3D", "strokes": 0}, {"ch": "一", "py": "yī", "emoji": "1️⃣", "mean": "最小的数字", "words": ["一个", "第一", "一天"], "sent": "我有一个红苹果。", "lessons": ["2 金木水火土"], "group": "识字·上", "color": "#FF8A3D", "strokes": 1}, {"ch": "二", "py": "èr", "emoji": "2️⃣", "mean": "两个一", "words": ["二月", "第二", "二十"], "sent": "二月春风吹。", "lessons": ["2 金木水火土"], "group": "识字·上", "color": "#FF8A3D", "strokes": 2}, {"ch": "三", "py": "sān", "emoji": "3️⃣", "mean": "三个一", "words": ["三个", "三月", "三天"], "sent": "三只小鸭游水。", "lessons": ["2 金木水火土"], "group": "识字·上", "color": "#FF8A3D", "strokes": 3}, {"ch": "四", "py": "sì", "emoji": "4️⃣", "mean": "四季的序数", "words": ["四季", "四月", "四方"], "sent": "一年有四季。", "lessons": ["2 金木水火土"], "group": "识字·上", "color": "#FF8A3D", "strokes": 5}, {"ch": "五", "py": "wǔ", "emoji": "5️⃣", "mean": "一只手有五指", "words": ["五个", "五月", "五星"], "sent": "五星红旗飘扬。", "lessons": ["2 金木水火土"], "group": "识字·上", "color": "#FF8A3D", "strokes": 4}, {"ch": "上", "py": "shàng", "emoji": "⬆️", "mean": "高处、上面", "words": ["上学", "上山", "早上"], "sent": "我每天早上上学。", "lessons": ["2 金木水火土"], "group": "识字·上", "color": "#FF8A3D", "strokes": 3}, {"ch": "下", "py": "xià", "emoji": "⬇️", "mean": "低处、下面", "words": ["下雨", "下课", "下午"], "sent": "下雨了，快回家。", "lessons": ["2 金木水火土"], "group": "识字·上", "color": "#FF8A3D", "strokes": 3}, {"ch": "口", "py": "kǒu", "emoji": "👄", "mean": "嘴巴", "words": ["门口", "开口", "口水"], "sent": "张开口，大声读。", "lessons": ["3 口耳目"], "group": "识字·上", "color": "#FF8A3D", "strokes": 3}, {"ch": "耳", "py": "ěr", "emoji": "👂", "mean": "听声音的器官", "words": ["耳朵", "木耳", "耳机"], "sent": "耳朵能听见声音。", "lessons": ["3 口耳目"], "group": "识字·上", "color": "#FF8A3D", "strokes": 6}, {"ch": "目", "py": "mù", "emoji": "👁️", "mean": "眼睛", "words": ["目光", "目的", "双目"], "sent": "目不转睛看黑板。", "lessons": ["3 口耳目"], "group": "识字·上", "color": "#FF8A3D", "strokes": 5}, {"ch": "手", "py": "shǒu", "emoji": "✋", "mean": "五个指头", "words": ["小手", "双手", "手心"], "sent": "我有一双小手。", "lessons": ["3 口耳目"], "group": "识字·上", "color": "#FF8A3D", "strokes": 4}, {"ch": "足", "py": "zú", "emoji": "🦶", "mean": "脚", "words": ["足球", "手足", "远足"], "sent": "我们去踢足球。", "lessons": ["3 口耳目"], "group": "识字·上", "color": "#FF8A3D", "strokes": 0}, {"ch": "站", "py": "zhàn", "emoji": "🧍", "mean": "两脚直立", "words": ["站立", "车站", "站好"], "sent": "站好了，升国旗。", "lessons": ["3 口耳目"], "group": "识字·上", "color": "#FF8A3D", "strokes": 0}, {"ch": "坐", "py": "zuò", "emoji": "🪑", "mean": "屁股挨着椅子", "words": ["坐下", "请坐", "坐车"], "sent": "上课了，快坐好。", "lessons": ["3 口耳目"], "group": "识字·上", "color": "#FF8A3D", "strokes": 0}, {"ch": "日", "py": "rì", "emoji": "☀️", "mean": "太阳", "words": ["日出", "日子", "生日"], "sent": "今天是我的生日。", "lessons": ["4 日月水火"], "group": "识字·上", "color": "#FF8A3D", "strokes": 4}, {"ch": "月", "py": "yuè", "emoji": "🌙", "mean": "月亮", "words": ["月亮", "月儿", "明月"], "sent": "弯弯的月儿像小船。", "lessons": ["4 日月水火"], "group": "识字·上", "color": "#FF8A3D", "strokes": 4}, {"ch": "山", "py": "shān", "emoji": "⛰️", "mean": "高高的山", "words": ["高山", "山上", "爬山"], "sent": "星期天我们去爬山。", "lessons": ["4 日月水火"], "group": "识字·上", "color": "#FF8A3D", "strokes": 3}, {"ch": "川", "py": "chuān", "emoji": "🏞️", "mean": "河流", "words": ["山川", "四川", "冰川"], "sent": "祖国的大好河山真美。", "lessons": ["4 日月水火"], "group": "识字·上", "color": "#FF8A3D", "strokes": 0}, {"ch": "水", "py": "shuǐ", "emoji": "💧", "mean": "水", "words": ["喝水", "水果", "河水"], "sent": "多喝水，身体好。", "lessons": ["4 日月水火"], "group": "识字·上", "color": "#FF8A3D", "strokes": 4}, {"ch": "火", "py": "huǒ", "emoji": "🔥", "mean": "火", "words": ["火车", "大火", "火苗"], "sent": "火车开得真快。", "lessons": ["4 日月水火"], "group": "识字·上", "color": "#FF8A3D", "strokes": 4}, {"ch": "田", "py": "tián", "emoji": "🌾", "mean": "种庄稼的地", "words": ["水田", "田地", "种田"], "sent": "田里长满了稻子。", "lessons": ["4 日月水火"], "group": "识字·上", "color": "#FF8A3D", "strokes": 5}, {"ch": "禾", "py": "hé", "emoji": "🌱", "mean": "稻子", "words": ["禾苗", "青禾"], "sent": "禾苗在风中摇摆。", "lessons": ["4 日月水火"], "group": "识字·上", "color": "#FF8A3D", "strokes": 5}, {"ch": "六", "py": "liù", "emoji": "6️⃣", "mean": "五加一", "words": ["六个", "六月", "六一"], "sent": "六一儿童节到了。", "lessons": ["语文园地一"], "group": "识字·上", "color": "#FF8A3D", "strokes": 4}, {"ch": "七", "py": "qī", "emoji": "7️⃣", "mean": "一周有七天", "words": ["七天", "七月", "七彩"], "sent": "一个星期有七天。", "lessons": ["语文园地一"], "group": "识字·上", "color": "#FF8A3D", "strokes": 2}, {"ch": "八", "py": "bā", "emoji": "8️⃣", "mean": "七加一", "words": ["八月", "八个", "八方"], "sent": "八月十五是中秋。", "lessons": ["语文园地一"], "group": "识字·上", "color": "#FF8A3D", "strokes": 2}, {"ch": "九", "py": "jiǔ", "emoji": "9️⃣", "mean": "八加一", "words": ["九月", "九天", "九牛一毛"], "sent": "九月开学啦。", "lessons": ["语文园地一"], "group": "识字·上", "color": "#FF8A3D", "strokes": 2}, {"ch": "十", "py": "shí", "emoji": "🔟", "mean": "两个五", "words": ["十个", "十月", "十全十美"], "sent": "十个小朋友做游戏。", "lessons": ["语文园地一"], "group": "识字·上", "color": "#FF8A3D", "strokes": 2}, {"ch": "爸", "py": "bà", "emoji": "👨", "mean": "父亲", "words": ["爸爸", "老爸"], "sent": "爸爸带我去公园。", "lessons": ["3 b p m f"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 8}, {"ch": "妈", "py": "mā", "emoji": "👩", "mean": "母亲", "words": ["妈妈", "姑妈"], "sent": "妈妈做的饭真香。", "lessons": ["3 b p m f"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 6}, {"ch": "大", "py": "dà", "emoji": "🐘", "mean": "体积大", "words": ["大象", "大人", "大家"], "sent": "大象的鼻子真长。", "lessons": ["4 d t n l"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 3}, {"ch": "马", "py": "mǎ", "emoji": "🐎", "mean": "奔跑的动物", "words": ["小马", "马上", "木马"], "sent": "小马在草地上跑。", "lessons": ["4 d t n l"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 3}, {"ch": "路", "py": "lù", "emoji": "🛣️", "mean": "走的道", "words": ["马路", "小路", "走路"], "sent": "过马路要看红绿灯。", "lessons": ["4 d t n l"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "土", "py": "tǔ", "emoji": "🪴", "mean": "泥土", "words": ["泥土", "土地", "沙土"], "sent": "种子埋在土里。", "lessons": ["4 d t n l"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 3}, {"ch": "本", "py": "běn", "emoji": "📖", "mean": "书", "words": ["书本", "本子", "课本"], "sent": "我有一本故事书。", "lessons": ["语文园地二"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 5}, {"ch": "学", "py": "xué", "emoji": "🎒", "mean": "学习", "words": ["学习", "上学", "学生"], "sent": "我爱上学。", "lessons": ["语文园地二"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "校", "py": "xiào", "emoji": "🏫", "mean": "学校", "words": ["学校", "校园", "校长"], "sent": "我们的学校真美。", "lessons": ["语文园地二"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "班", "py": "bān", "emoji": "👨‍👩‍👧‍👦", "mean": "班级", "words": ["班级", "班长", "上班"], "sent": "我在一年级一班。", "lessons": ["语文园地二"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "级", "py": "jí", "emoji": "📈", "mean": "年级", "words": ["年级", "班级", "级别"], "sent": "我是一年级的学生。", "lessons": ["语文园地二"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "姓", "py": "xìng", "emoji": "🪪", "mean": "家族的姓", "words": ["姓名", "名字", "贵姓"], "sent": "你姓什么？", "lessons": ["语文园地二"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "名", "py": "míng", "emoji": "🏷️", "mean": "名字", "words": ["名字", "名人", "有名"], "sent": "我的名字叫小明。", "lessons": ["语文园地二"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "王", "py": "wáng", "emoji": "👑", "mean": "国王", "words": ["国王", "大王", "王子"], "sent": "老虎是森林之王。", "lessons": ["语文园地二"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 4}, {"ch": "哥", "py": "gē", "emoji": "👦", "mean": "同辈男孩", "words": ["哥哥", "大哥", "表哥"], "sent": "哥哥比我大三岁。", "lessons": ["5 g k h"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "弟", "py": "dì", "emoji": "🧒", "mean": "年纪小的男孩", "words": ["弟弟", "兄弟", "表弟"], "sent": "弟弟还在上幼儿园。", "lessons": ["5 g k h"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "画", "py": "huà", "emoji": "🎨", "mean": "画画", "words": ["画画", "图画", "画家"], "sent": "我画了一朵花。", "lessons": ["5 g k h"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "花", "py": "huā", "emoji": "🌸", "mean": "花朵", "words": ["花朵", "开花", "小花"], "sent": "春天开了很多花。", "lessons": ["5 g k h"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "打", "py": "dǎ", "emoji": "🤾", "mean": "用手击", "words": ["打球", "打开", "拍打"], "sent": "我们一起打球。", "lessons": ["6 j q x"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "棋", "py": "qí", "emoji": "♟️", "mean": "棋类", "words": ["下棋", "棋子", "象棋"], "sent": "爷爷和我下棋。", "lessons": ["6 j q x"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "积", "py": "jī", "emoji": "🧱", "mean": "积木", "words": ["积木", "积少成多"], "sent": "我在搭积木。", "lessons": ["6 j q x"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "木", "py": "mù", "emoji": "🪵", "mean": "树木", "words": ["木头", "树木", "木马"], "sent": "这张桌子是木头做的。", "lessons": ["6 j q x"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 4}, {"ch": "字", "py": "zì", "emoji": "🔤", "mean": "文字", "words": ["写字", "汉字", "名字"], "sent": "我会写自己的名字。", "lessons": ["7 z c s"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "词", "py": "cí", "emoji": "📝", "mean": "词语", "words": ["词语", "生词", "造句"], "sent": "今天学了很多新词。", "lessons": ["7 z c s"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "句", "py": "jù", "emoji": "💬", "mean": "句子", "words": ["句子", "造句", "诗句"], "sent": "我会造句了。", "lessons": ["7 z c s"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "子", "py": "zǐ", "emoji": "🧒", "mean": "孩子", "words": ["孩子", "子女", "种子"], "sent": "种子发芽了。", "lessons": ["7 z c s"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 3}, {"ch": "桌", "py": "zhuō", "emoji": "🪵", "mean": "桌子", "words": ["桌子", "书桌", "桌面"], "sent": "书桌上放着铅笔。", "lessons": ["8 zh ch sh r"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "纸", "py": "zhǐ", "emoji": "📄", "mean": "纸张", "words": ["纸船", "白纸", "折纸"], "sent": "我在折纸船。", "lessons": ["8 zh ch sh r"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "读", "py": "dú", "emoji": "📚", "mean": "朗读", "words": ["读书", "朗读", "阅读"], "sent": "大声朗读课文。", "lessons": ["8 zh ch sh r"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "书", "py": "shū", "emoji": "📕", "mean": "书本", "words": ["书", "书包", "图书"], "sent": "我的书包里有书。", "lessons": ["8 zh ch sh r"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "鱼", "py": "yú", "emoji": "🐟", "mean": "水里的动物", "words": ["小鱼", "金鱼", "鱼儿"], "sent": "小鱼在水里游。", "lessons": ["9 ai ei ui"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "鸭", "py": "yā", "emoji": "🦆", "mean": "鸭子", "words": ["鸭子", "小鸭", "鸭蛋"], "sent": "小鸭子嘎嘎叫。", "lessons": ["9 ai ei ui"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "鸟", "py": "niǎo", "emoji": "🐦", "mean": "会飞的动物", "words": ["小鸟", "飞鸟", "鸟窝"], "sent": "小鸟在树上唱歌。", "lessons": ["9 ai ei ui", "4 四季"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 5}, {"ch": "鸡", "py": "jī", "emoji": "🐔", "mean": "鸡", "words": ["小鸡", "公鸡", "母鸡"], "sent": "小鸡叽叽叫。", "lessons": ["9 ai ei ui", "3 课文"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "午", "py": "wǔ", "emoji": "🕛", "mean": "中午", "words": ["中午", "上午", "午睡"], "sent": "中午我们在学校吃饭。", "lessons": ["语文园地三"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 4}, {"ch": "星", "py": "xīng", "emoji": "⭐", "mean": "星星", "words": ["星星", "星空", "星期"], "sent": "夜空中的星星真多。", "lessons": ["语文园地三"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "期", "py": "qī", "emoji": "📅", "mean": "一段时间", "words": ["星期", "学期", "假期"], "sent": "星期天不用上学。", "lessons": ["语文园地三"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "语", "py": "yǔ", "emoji": "🗣️", "mean": "话语", "words": ["语文", "语言", "词语"], "sent": "我最喜欢上语文课。", "lessons": ["语文园地三"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "文", "py": "wén", "emoji": "📜", "mean": "文字", "words": ["语文", "文化", "课文"], "sent": "语文课上我们读书。", "lessons": ["语文园地三"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "数", "py": "shù / shǔ", "emoji": "🔢", "mean": "数学；数一数", "words": ["数学", "数字", "数一数"], "sent": "数学课学加减法。", "lessons": ["语文园地三"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "写", "py": "xiě", "emoji": "✏️", "mean": "写字", "words": ["写字", "写作", "听写"], "sent": "我在田字格里写字。", "lessons": ["语文园地三"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "会", "py": "huì", "emoji": "🤝", "mean": "懂得", "words": ["开会", "学会", "不会"], "sent": "我会自己穿衣服。", "lessons": ["语文园地三"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "白", "py": "bái", "emoji": "⚪", "mean": "白色", "words": ["白色", "白云", "明白"], "sent": "天上的白云飘。", "lessons": ["10 ao ou iu"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 5}, {"ch": "菜", "py": "cài", "emoji": "🥬", "mean": "蔬菜", "words": ["白菜", "青菜", "菜叶"], "sent": "小白兔爱吃白菜。", "lessons": ["10 ao ou iu"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "西", "py": "xī", "emoji": "🍉", "mean": "西边", "words": ["西瓜", "西边", "东西"], "sent": "夏天吃西瓜真甜。", "lessons": ["10 ao ou iu"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 6}, {"ch": "瓜", "py": "guā", "emoji": "🍈", "mean": "瓜类", "words": ["西瓜", "瓜果", "南瓜"], "sent": "地里长着大南瓜。", "lessons": ["10 ao ou iu"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "果", "py": "guǒ", "emoji": "🍎", "mean": "水果", "words": ["水果", "苹果", "果汁"], "sent": "我爱吃水果。", "lessons": ["10 ao ou iu"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "小", "py": "xiǎo", "emoji": "🐣", "mean": "体积小", "words": ["小小", "小鱼", "小孩"], "sent": "小河流水哗啦啦。", "lessons": ["11 ie üe er"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 3}, {"ch": "桥", "py": "qiáo", "emoji": "🌉", "mean": "桥", "words": ["小桥", "木桥", "大桥"], "sent": "弯弯的小桥。", "lessons": ["11 ie üe er"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "流", "py": "liú", "emoji": "🌊", "mean": "水流动", "words": ["流水", "河流", "漂流"], "sent": "小河的水流走了。", "lessons": ["11 ie üe er"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "柳", "py": "liǔ", "emoji": "🌿", "mean": "柳树", "words": ["柳树", "柳枝", "垂柳"], "sent": "柳枝在风里摆动。", "lessons": ["11 ie üe er"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "开", "py": "kāi", "emoji": "🚪", "mean": "打开", "words": ["开门", "开花", "打开"], "sent": "春天到了，花开了。", "lessons": ["12 an en in un ün"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 4}, {"ch": "雪", "py": "xuě", "emoji": "❄️", "mean": "雪花", "words": ["下雪", "雪花", "白雪"], "sent": "冬天下雪了。", "lessons": ["12 an en in un ün"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "夜", "py": "yè", "emoji": "🌃", "mean": "夜晚", "words": ["夜晚", "黑夜", "夜空"], "sent": "夜晚的星星真亮。", "lessons": ["12 an en in un ün"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "色", "py": "sè", "emoji": "🎨", "mean": "颜色", "words": ["颜色", "红色", "彩色"], "sent": "彩虹有七种颜色。", "lessons": ["12 an en in un ün"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "美", "py": "měi", "emoji": "🌷", "mean": "好看", "words": ["美丽", "美好", "美景"], "sent": "公园里的花真美。", "lessons": ["12 an en in un ün"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "蓝", "py": "lán", "emoji": "🔵", "mean": "蓝色", "words": ["蓝天", "蓝色", "天蓝"], "sent": "蓝天上飘着白云。", "lessons": ["13 ang eng ing ong"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "云", "py": "yún", "emoji": "☁️", "mean": "云朵", "words": ["白云", "云朵", "乌云"], "sent": "天上有一朵白云。", "lessons": ["13 ang eng ing ong"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 4}, {"ch": "草", "py": "cǎo", "emoji": "🌱", "mean": "小草", "words": ["小草", "草地", "青草"], "sent": "小草绿了。", "lessons": ["13 ang eng ing ong"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "原", "py": "yuán", "emoji": "🌄", "mean": "草原", "words": ["草原", "高原", "原来"], "sent": "草原上有很多羊。", "lessons": ["13 ang eng ing ong"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "冰", "py": "bīng", "emoji": "🧊", "mean": "冰块", "words": ["冰块", "结冰", "冰雪"], "sent": "冬天河里结冰了。", "lessons": ["14 复习课"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "自", "py": "zì", "emoji": "🙋", "mean": "自己", "words": ["自己", "自然", "自由"], "sent": "自己的事情自己做。", "lessons": ["14 复习课"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "行", "py": "xíng", "emoji": "🚶", "mean": "走", "words": ["行走", "行人", "人行道"], "sent": "过马路走人行道。", "lessons": ["14 复习课"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "车", "py": "chē", "emoji": "🚗", "mean": "车", "words": ["汽车", "火车", "自行车"], "sent": "我会骑自行车。", "lessons": ["14 复习课"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "晚", "py": "wǎn", "emoji": "🌆", "mean": "晚上", "words": ["晚上", "夜晚", "晚安"], "sent": "晚上要早点睡。", "lessons": ["语文园地四"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "昨", "py": "zuó", "emoji": "⏪", "mean": "昨天", "words": ["昨天", "昨日"], "sent": "昨天我去了公园。", "lessons": ["语文园地四"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "今", "py": "jīn", "emoji": "📅", "mean": "今天", "words": ["今天", "今日", "如今"], "sent": "今天天气真好。", "lessons": ["语文园地四"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "明", "py": "míng", "emoji": "🌅", "mean": "明天；明亮", "words": ["明天", "明亮", "明白"], "sent": "明天是星期六。", "lessons": ["语文园地四"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "个", "py": "gè", "emoji": "1️⃣", "mean": "一个", "words": ["一个", "个子", "个人"], "sent": "一个红红的苹果。", "lessons": ["语文园地四"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 3}, {"ch": "这", "py": "zhè", "emoji": "👉", "mean": "这里", "words": ["这里", "这个", "这样"], "sent": "这是我的书包。", "lessons": ["语文园地四"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "去", "py": "qù", "emoji": "🚶", "mean": "前往", "words": ["回去", "去年", "出去"], "sent": "我们去公园玩。", "lessons": ["语文园地四"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 5}, {"ch": "年", "py": "nián", "emoji": "🎊", "mean": "年", "words": ["新年", "去年", "年级"], "sent": "新年快乐！", "lessons": ["语文园地四"], "group": "汉语拼音", "color": "#FF6B9D", "strokes": 0}, {"ch": "秋", "py": "qiū", "emoji": "🍂", "mean": "秋天", "words": ["秋天", "秋风", "中秋"], "sent": "秋天来了，树叶黄了。", "lessons": ["1 秋天"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "气", "py": "qì", "emoji": "🌬️", "mean": "空气", "words": ["天气", "空气", "生气"], "sent": "今天天气很好。", "lessons": ["1 秋天"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "了", "py": "le", "emoji": "✅", "mean": "表示完成", "words": ["好了", "来了", "不了"], "sent": "树叶黄了。", "lessons": ["1 秋天"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 2}, {"ch": "树", "py": "shù", "emoji": "🌳", "mean": "树木", "words": ["大树", "树木", "树叶"], "sent": "秋天树叶黄了。", "lessons": ["1 秋天"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "叶", "py": "yè", "emoji": "🍃", "mean": "叶子", "words": ["树叶", "叶子", "竹叶"], "sent": "一片树叶落下来。", "lessons": ["1 秋天"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 5}, {"ch": "黄", "py": "huáng", "emoji": "🟡", "mean": "黄色", "words": ["黄色", "金黄", "黄叶"], "sent": "树叶变黄了。", "lessons": ["1 秋天"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "片", "py": "piàn", "emoji": "🍁", "mean": "一片", "words": ["一片", "叶片", "卡片"], "sent": "一片片叶子落下来。", "lessons": ["1 秋天"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "丛", "py": "cóng", "emoji": "🌿", "mean": "一丛", "words": ["草丛", "一丛", "花丛"], "sent": "一丛丛草。", "lessons": ["1 秋天"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "来", "py": "lái", "emoji": "🏃", "mean": "过来", "words": ["来到", "回来", "出来"], "sent": "大雁飞来了。", "lessons": ["1 秋天"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 7}, {"ch": "飞", "py": "fēi", "emoji": "🕊️", "mean": "飞翔", "words": ["飞鸟", "起飞", "飞舞"], "sent": "小鸟飞走了。", "lessons": ["1 秋天"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "江", "py": "jiāng", "emoji": "🏞️", "mean": "大河", "words": ["长江", "江水", "江边"], "sent": "江上有一群小鱼。", "lessons": ["2 江南"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "南", "py": "nán", "emoji": "🧭", "mean": "南方", "words": ["江南", "南方", "指南"], "sent": "秋天大雁往南飞。", "lessons": ["2 江南"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "可", "py": "kě", "emoji": "👍", "mean": "可以", "words": ["可以", "可是", "可爱"], "sent": "小白兔真可爱。", "lessons": ["2 江南"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 5}, {"ch": "采", "py": "cǎi", "emoji": "🧺", "mean": "采摘", "words": ["采莲", "采花", "采集"], "sent": "江南的姐姐在采莲。", "lessons": ["2 江南"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "莲", "py": "lián", "emoji": "🪷", "mean": "莲花", "words": ["莲花", "莲叶", "采莲"], "sent": "莲叶圆圆像玉盘。", "lessons": ["2 江南"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "戏", "py": "xì", "emoji": "🎭", "mean": "玩耍", "words": ["戏水", "游戏", "唱戏"], "sent": "小鱼在莲叶间戏水。", "lessons": ["2 江南"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "间", "py": "jiān", "emoji": "↔️", "mean": "中间", "words": ["中间", "房间", "时间"], "sent": "小鱼在莲叶间游。", "lessons": ["2 江南"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "东", "py": "dōng", "emoji": "🧭", "mean": "东方", "words": ["东方", "东边", "东西"], "sent": "太阳从东边升起。", "lessons": ["2 江南"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 5}, {"ch": "北", "py": "běi", "emoji": "🧭", "mean": "北方", "words": ["北方", "北边", "北京"], "sent": "冬天北风呼呼吹。", "lessons": ["2 江南"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "的", "py": "de", "emoji": "🔗", "mean": "我的", "words": ["我的", "好的", "红的"], "sent": "这是我的书包。", "lessons": ["3 课文"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "家", "py": "jiā", "emoji": "🏠", "mean": "家", "words": ["回家", "家人", "大家"], "sent": "放学我就回家。", "lessons": ["3 课文"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "竹", "py": "zhú", "emoji": "🎋", "mean": "竹子", "words": ["竹子", "竹叶", "竹竿"], "sent": "竹子长得高高的。", "lessons": ["3 课文"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 6}, {"ch": "牙", "py": "yá", "emoji": "🦷", "mean": "牙齿", "words": ["牙齿", "刷牙", "月牙"], "sent": "我每天早晚刷牙。", "lessons": ["3 课文"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 4}, {"ch": "用", "py": "yòng", "emoji": "🔧", "mean": "使用", "words": ["有用", "用心", "使用"], "sent": "我会用铅笔写字。", "lessons": ["3 课文"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 5}, {"ch": "几", "py": "jǐ", "emoji": "🔢", "mean": "几个", "words": ["几个", "几只", "几天"], "sent": "有几只小鸭？", "lessons": ["3 课文"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 2}, {"ch": "步", "py": "bù", "emoji": "👣", "mean": "脚步", "words": ["跑步", "散步", "步子"], "sent": "草芽在跑步。", "lessons": ["3 课文"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "没", "py": "méi", "emoji": "❌", "mean": "没有", "words": ["没有", "没关系"], "sent": "没有花的地方。", "lessons": ["3 课文"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "参", "py": "cān", "emoji": "🙋", "mean": "参加", "words": ["参加", "参与"], "sent": "我参加了运动会。", "lessons": ["3 课文"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "加", "py": "jiā", "emoji": "➕", "mean": "相加", "words": ["加法", "加油", "参加"], "sent": "一加一等于二。", "lessons": ["3 课文"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "说", "py": "shuō", "emoji": "💬", "mean": "说话", "words": ["说话", "说明", "听说"], "sent": "老师说，明天远足。", "lessons": ["4 四季"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "是", "py": "shì", "emoji": "✔️", "mean": "是", "words": ["是的", "就是", "总是"], "sent": "我是小学生。", "lessons": ["4 四季"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 9}, {"ch": "春", "py": "chūn", "emoji": "🌸", "mean": "春天", "words": ["春天", "春风", "春节"], "sent": "春天来了。", "lessons": ["4 四季"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "青", "py": "qīng", "emoji": "🟢", "mean": "青绿", "words": ["青草", "青蛙", "青山"], "sent": "青蛙说夏天来了。", "lessons": ["4 四季"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "蛙", "py": "wā", "emoji": "🐸", "mean": "青蛙", "words": ["青蛙", "蛙泳"], "sent": "青蛙呱呱叫。", "lessons": ["4 四季"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "夏", "py": "xià", "emoji": "🌞", "mean": "夏天", "words": ["夏天", "夏日", "盛夏"], "sent": "夏天很热。", "lessons": ["4 四季"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "着", "py": "zhe / zháo", "emoji": "👀", "mean": "看着；睡着", "words": ["看着", "笑着", "睡着"], "sent": "雪人大肚子一挺。", "lessons": ["4 四季"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "皮", "py": "pí", "emoji": "🍌", "mean": "果皮", "words": ["果皮", "皮球", "调皮"], "sent": "香蕉皮要扔进垃圾桶。", "lessons": ["4 四季"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "就", "py": "jiù", "emoji": "👉", "mean": "就", "words": ["就是", "马上就"], "sent": "冬天来了。", "lessons": ["4 四季"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "冬", "py": "dōng", "emoji": "⛄", "mean": "冬天", "words": ["冬天", "冬雪", "立冬"], "sent": "冬天雪花飘。", "lessons": ["4 四季"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "男", "py": "nán", "emoji": "👦", "mean": "男性", "words": ["男生", "男孩", "男人"], "sent": "我是男生。", "lessons": ["语文园地五"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 7}, {"ch": "女", "py": "nǚ", "emoji": "👧", "mean": "女性", "words": ["女生", "女孩", "女人"], "sent": "她是女生。", "lessons": ["语文园地五"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 3}, {"ch": "关", "py": "guān", "emoji": "🚪", "mean": "关闭", "words": ["关门", "开关", "关心"], "sent": "出门要关门。", "lessons": ["语文园地五"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 6}, {"ch": "正", "py": "zhèng", "emoji": "➕", "mean": "正的", "words": ["正在", "正面", "立正"], "sent": "他正在写字。", "lessons": ["语文园地五"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 5}, {"ch": "反", "py": "fǎn", "emoji": "🔄", "mean": "相反", "words": ["相反", "反面", "反正"], "sent": "黑白是一对反义词。", "lessons": ["语文园地五"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "先", "py": "xiān", "emoji": "1️⃣", "mean": "先", "words": ["首先", "先后", "先生"], "sent": "我先洗手再吃饭。", "lessons": ["语文园地五"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 6}, {"ch": "后", "py": "hòu", "emoji": "⏭️", "mean": "后", "words": ["后来", "后面", "以后"], "sent": "我走在后面。", "lessons": ["语文园地五"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "内", "py": "nèi", "emoji": "📦", "mean": "里面", "words": ["里面", "内外", "室内"], "sent": "盒子里面有东西。", "lessons": ["语文园地五"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "外", "py": "wài", "emoji": "🌐", "mean": "外面", "words": ["外面", "外边", "窗外"], "sent": "窗外有棵大树。", "lessons": ["语文园地五"], "group": "阅读·上", "color": "#3D8BFF", "strokes": 0}, {"ch": "对", "py": "duì", "emoji": "🤝", "mean": "对应", "words": ["对错", "一对", "对手"], "sent": "云对雨，雪对风。", "lessons": ["5 对韵歌"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "歌", "py": "gē", "emoji": "🎵", "mean": "歌曲", "words": ["唱歌", "儿歌", "歌声"], "sent": "我们一起唱歌。", "lessons": ["5 对韵歌"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "雨", "py": "yǔ", "emoji": "🌧️", "mean": "雨", "words": ["下雨", "雨点", "雨水"], "sent": "下雨了。", "lessons": ["5 对韵歌"], "group": "识字·下", "color": "#8E6BFF", "strokes": 8}, {"ch": "风", "py": "fēng", "emoji": "🍃", "mean": "风", "words": ["大风", "春风", "风吹"], "sent": "风吹树叶沙沙响。", "lessons": ["5 对韵歌"], "group": "识字·下", "color": "#8E6BFF", "strokes": 4}, {"ch": "虫", "py": "chóng", "emoji": "🐛", "mean": "虫子", "words": ["小虫", "昆虫", "虫子"], "sent": "一条小虫在爬。", "lessons": ["5 对韵歌"], "group": "识字·下", "color": "#8E6BFF", "strokes": 6}, {"ch": "清", "py": "qīng", "emoji": "💧", "mean": "清澈", "words": ["清水", "清早", "清凉"], "sent": "河水清清。", "lessons": ["5 对韵歌"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "绿", "py": "lǜ", "emoji": "🟢", "mean": "绿色", "words": ["绿色", "绿叶", "草绿"], "sent": "柳树绿了。", "lessons": ["5 对韵歌"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "桃", "py": "táo", "emoji": "🍑", "mean": "桃", "words": ["桃花", "桃子", "桃树"], "sent": "桃花开了。", "lessons": ["5 对韵歌"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "红", "py": "hóng", "emoji": "🔴", "mean": "红色", "words": ["红色", "红花", "火红"], "sent": "花红柳绿。", "lessons": ["5 对韵歌"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "力", "py": "lì", "emoji": "💪", "mean": "力气", "words": ["力气", "用力", "努力"], "sent": "我们要努力学习。", "lessons": ["6 日月明"], "group": "识字·下", "color": "#8E6BFF", "strokes": 2}, {"ch": "尖", "py": "jiān", "emoji": "🔺", "mean": "尖", "words": ["尖尖", "笔尖", "尖角"], "sent": "草芽尖尖。", "lessons": ["6 日月明"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "尘", "py": "chén", "emoji": "🌫️", "mean": "灰尘", "words": ["灰尘", "尘土", "一尘不染"], "sent": "桌上有灰尘。", "lessons": ["6 日月明"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "众", "py": "zhòng", "emoji": "👥", "mean": "很多人", "words": ["众人", "观众", "群众"], "sent": "众人拾柴火焰高。", "lessons": ["6 日月明"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "双", "py": "shuāng", "emoji": "✌️", "mean": "两个", "words": ["双手", "一双", "双方"], "sent": "我有一双小手。", "lessons": ["6 日月明"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "林", "py": "lín", "emoji": "🌲", "mean": "树多", "words": ["树林", "森林", "林子"], "sent": "树林里有很多鸟。", "lessons": ["6 日月明"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "森", "py": "sēn", "emoji": "🌳", "mean": "树更多", "words": ["森林", "森严"], "sent": "森林里的大树真高。", "lessons": ["6 日月明"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "不", "py": "bù", "emoji": "❌", "mean": "不", "words": ["不是", "不对", "不见"], "sent": "不成不行。", "lessons": ["6 日月明"], "group": "识字·下", "color": "#8E6BFF", "strokes": 4}, {"ch": "条", "py": "tiáo", "emoji": "📏", "mean": "一条", "words": ["一条", "条件", "面条"], "sent": "一条小鱼。", "lessons": ["6 日月明"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "心", "py": "xīn", "emoji": "❤️", "mean": "心", "words": ["开心", "小心", "用心"], "sent": "我今天很开心。", "lessons": ["6 日月明"], "group": "识字·下", "color": "#8E6BFF", "strokes": 4}, {"ch": "金", "py": "jīn", "emoji": "🪙", "mean": "金色", "words": ["金子", "金色", "黄金"], "sent": "秋天的稻子金黄金黄。", "lessons": ["6 日月明"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "包", "py": "bāo", "emoji": "🎒", "mean": "包", "words": ["书包", "面包", "包子"], "sent": "我自己背书包。", "lessons": ["7 大小多少"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "尺", "py": "chǐ", "emoji": "📏", "mean": "尺子", "words": ["尺子", "直尺", "尺度"], "sent": "用尺子画直线。", "lessons": ["7 大小多少"], "group": "识字·下", "color": "#8E6BFF", "strokes": 4}, {"ch": "作", "py": "zuò", "emoji": "✍️", "mean": "做", "words": ["作业", "作文", "作品"], "sent": "我在写作业。", "lessons": ["7 大小多少"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "业", "py": "yè", "emoji": "📋", "mean": "作业", "words": ["作业", "工业", "事业"], "sent": "作业写完了。", "lessons": ["7 大小多少"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "笔", "py": "bǐ", "emoji": "🖊️", "mean": "笔", "words": ["铅笔", "毛笔", "笔尖"], "sent": "我用铅笔写字。", "lessons": ["7 大小多少"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "刀", "py": "dāo", "emoji": "🔪", "mean": "刀", "words": ["小刀", "菜刀", "剪刀"], "sent": "用剪刀剪纸。", "lessons": ["7 大小多少"], "group": "识字·下", "color": "#8E6BFF", "strokes": 2}, {"ch": "宝", "py": "bǎo", "emoji": "💎", "mean": "宝贝", "words": ["宝贝", "宝石", "宝宝"], "sent": "妈妈是我的宝贝。", "lessons": ["7 大小多少"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "贝", "py": "bèi", "emoji": "🐚", "mean": "贝壳", "words": ["贝壳", "宝贝", "海贝"], "sent": "沙滩上有贝壳。", "lessons": ["7 大小多少"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "少", "py": "shǎo", "emoji": "➖", "mean": "数量小", "words": ["多少", "很少", "少年"], "sent": "有多少只鸭子？", "lessons": ["7 大小多少"], "group": "识字·下", "color": "#8E6BFF", "strokes": 4}, {"ch": "课", "py": "kè", "emoji": "📚", "mean": "课", "words": ["上课", "课文", "课本"], "sent": "上课了，快坐好。", "lessons": ["7 大小多少"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "早", "py": "zǎo", "emoji": "🌅", "mean": "早晨", "words": ["早上", "早安", "早晨"], "sent": "早上好！", "lessons": ["7 大小多少"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "升", "py": "shēng", "emoji": "🎈", "mean": "上升", "words": ["升起", "上升", "升旗"], "sent": "五星红旗升起来。", "lessons": ["8 升国旗"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "国", "py": "guó", "emoji": "🇨🇳", "mean": "国家", "words": ["国家", "祖国", "中国"], "sent": "我们爱祖国。", "lessons": ["8 升国旗"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "旗", "py": "qí", "emoji": "🚩", "mean": "旗", "words": ["国旗", "旗子", "红旗"], "sent": "升国旗时要立正。", "lessons": ["8 升国旗"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "中", "py": "zhōng", "emoji": "🎯", "mean": "中间", "words": ["中间", "中国", "中午"], "sent": "红旗在中间。", "lessons": ["8 升国旗"], "group": "识字·下", "color": "#8E6BFF", "strokes": 4}, {"ch": "们", "py": "men", "emoji": "👥", "mean": "复数", "words": ["我们", "你们", "他们"], "sent": "我们是一年级。", "lessons": ["8 升国旗"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "声", "py": "shēng", "emoji": "🔊", "mean": "声音", "words": ["声音", "歌声", "大声"], "sent": "国歌声真好听。", "lessons": ["8 升国旗"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "起", "py": "qǐ", "emoji": "⬆️", "mean": "起来", "words": ["起来", "起床", "升起"], "sent": "早上我早早起床。", "lessons": ["8 升国旗"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "多", "py": "duō", "emoji": "📈", "mean": "数量大", "words": ["很多", "多少", "多多"], "sent": "树上有很多苹果。", "lessons": ["8 升国旗"], "group": "识字·下", "color": "#8E6BFF", "strokes": 6}, {"ch": "么", "py": "me", "emoji": "❓", "mean": "什么", "words": ["什么", "怎么", "这么"], "sent": "这是什么东西？", "lessons": ["8 升国旗"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "向", "py": "xiàng", "emoji": "➡️", "mean": "朝", "words": ["方向", "向上", "向着"], "sent": "向国旗敬礼。", "lessons": ["8 升国旗"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "立", "py": "lì", "emoji": "🧍", "mean": "站立", "words": ["立正", "站立", "起立"], "sent": "升国旗时立正站好。", "lessons": ["8 升国旗"], "group": "识字·下", "color": "#8E6BFF", "strokes": 5}, {"ch": "老", "py": "lǎo", "emoji": "👴", "mean": "年纪大", "words": ["老师", "老人", "古老"], "sent": "老师教我们读书。", "lessons": ["语文园地六"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "师", "py": "shī", "emoji": "👩‍🏫", "mean": "老师", "words": ["老师", "师生", "教师"], "sent": "老师辛苦了。", "lessons": ["语文园地六"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "工", "py": "gōng", "emoji": "👷", "mean": "工人", "words": ["工人", "工作", "做工"], "sent": "工人在盖房子。", "lessons": ["语文园地六"], "group": "识字·下", "color": "#8E6BFF", "strokes": 3}, {"ch": "厂", "py": "chǎng", "emoji": "🏭", "mean": "工厂", "words": ["工厂", "厂长", "车厂"], "sent": "爸爸在工厂上班。", "lessons": ["语文园地六"], "group": "识字·下", "color": "#8E6BFF", "strokes": 2}, {"ch": "医", "py": "yī", "emoji": "👨‍⚕️", "mean": "医生", "words": ["医生", "医院", "牙医"], "sent": "医生给我打针。", "lessons": ["语文园地六"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "院", "py": "yuàn", "emoji": "🏥", "mean": "院子", "words": ["医院", "院子", "学院"], "sent": "医院里有医生。", "lessons": ["语文园地六"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "生", "py": "shēng", "emoji": "🌱", "mean": "生", "words": ["学生", "生日", "花生"], "sent": "今天是我的生日。", "lessons": ["语文园地六"], "group": "识字·下", "color": "#8E6BFF", "strokes": 0}, {"ch": "门", "py": "mén", "emoji": "🚪", "mean": "门", "words": ["大门", "门口", "开门"], "sent": "校门口有棵大树。", "lessons": ["语文园地六"], "group": "识字·下", "color": "#8E6BFF", "strokes": 3}, {"ch": "卫", "py": "wèi", "emoji": "🛡️", "mean": "保卫", "words": ["卫生", "门卫", "保卫"], "sent": "门卫爷爷真好。", "lessons": ["语文园地六"], "group": "识字·下", "color": "#8E6BFF", "strokes": 3}, {"ch": "船", "py": "chuán", "emoji": "⛵", "mean": "船", "words": ["小船", "船儿", "帆船"], "sent": "弯弯的月儿像小船。", "lessons": ["5 小小的船"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "弯", "py": "wān", "emoji": "🌙", "mean": "弯曲", "words": ["弯弯", "弯曲", "转弯"], "sent": "弯弯的月儿像小船。", "lessons": ["5 小小的船"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "儿", "py": "ér", "emoji": "👶", "mean": "孩子", "words": ["儿子", "女儿", "花儿"], "sent": "小小的船儿两头尖。", "lessons": ["5 小小的船"], "group": "阅读·下", "color": "#18B99A", "strokes": 2}, {"ch": "两", "py": "liǎng", "emoji": "2️⃣", "mean": "两个", "words": ["两个", "两头", "两只"], "sent": "船儿两头尖。", "lessons": ["5 小小的船"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "头", "py": "tóu", "emoji": "🙍", "mean": "头", "words": ["头发", "里头", "石头"], "sent": "我在船里坐。", "lessons": ["5 小小的船"], "group": "阅读·下", "color": "#18B99A", "strokes": 5}, {"ch": "在", "py": "zài", "emoji": "📍", "mean": "在", "words": ["在家", "现在", "正在"], "sent": "我在船里坐。", "lessons": ["5 小小的船"], "group": "阅读·下", "color": "#18B99A", "strokes": 6}, {"ch": "里", "py": "lǐ", "emoji": "📦", "mean": "里面", "words": ["里面", "家里", "这里"], "sent": "星星在蓝天上。", "lessons": ["5 小小的船"], "group": "阅读·下", "color": "#18B99A", "strokes": 7}, {"ch": "看", "py": "kàn", "emoji": "👀", "mean": "看", "words": ["看见", "看书", "好看"], "sent": "我看见闪闪的星星。", "lessons": ["5 小小的船"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "见", "py": "jiàn", "emoji": "👁️", "mean": "看见", "words": ["看见", "见面", "再见"], "sent": "老师再见。", "lessons": ["5 小小的船"], "group": "阅读·下", "color": "#18B99A", "strokes": 4}, {"ch": "闪", "py": "shǎn", "emoji": "✨", "mean": "闪烁", "words": ["闪闪", "闪亮", "闪电"], "sent": "闪闪的星星。", "lessons": ["5 小小的船"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "影", "py": "yǐng", "emoji": "👤", "mean": "影子", "words": ["影子", "身影", "电影"], "sent": "影子在前。", "lessons": ["6 影子"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "前", "py": "qián", "emoji": "⏩", "mean": "前面", "words": ["前面", "以前", "前进"], "sent": "影子在前。", "lessons": ["6 影子"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "常", "py": "cháng", "emoji": "🔁", "mean": "经常", "words": ["常常", "经常", "平常"], "sent": "我常常去公园。", "lessons": ["6 影子"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "黑", "py": "hēi", "emoji": "⚫", "mean": "黑色", "words": ["黑色", "黑夜", "黑板"], "sent": "黑板上写着字。", "lessons": ["6 影子"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "狗", "py": "gǒu", "emoji": "🐕", "mean": "狗", "words": ["小狗", "狗尾", "流浪狗"], "sent": "小狗汪汪叫。", "lessons": ["6 影子"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "左", "py": "zuǒ", "emoji": "⬅️", "mean": "左边", "words": ["左边", "左手", "左右"], "sent": "影子在左。", "lessons": ["6 影子"], "group": "阅读·下", "color": "#18B99A", "strokes": 5}, {"ch": "右", "py": "yòu", "emoji": "➡️", "mean": "右边", "words": ["右边", "右手", "左右"], "sent": "影子在右。", "lessons": ["6 影子"], "group": "阅读·下", "color": "#18B99A", "strokes": 5}, {"ch": "它", "py": "tā", "emoji": "🐕", "mean": "它", "words": ["它们", "其它"], "sent": "它是我的小狗。", "lessons": ["6 影子"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "好", "py": "hǎo", "emoji": "👍", "mean": "好", "words": ["好人", "友好", "美好"], "sent": "它是我的好朋友。", "lessons": ["6 影子"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "朋", "py": "péng", "emoji": "👬", "mean": "朋友", "words": ["朋友", "亲朋"], "sent": "他是我的朋友。", "lessons": ["6 影子"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "友", "py": "you", "emoji": "🤝", "mean": "朋友", "words": ["朋友", "友好", "友爱"], "sent": "我们是朋友。", "lessons": ["6 影子"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "件", "py": "jiàn", "emoji": "📄", "mean": "一件", "words": ["一件", "条件", "文件"], "sent": "一件衣服。", "lessons": ["7 青蛙写诗"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "有", "py": "yǒu", "emoji": "✅", "mean": "有", "words": ["有没有", "有人", "所有"], "sent": "这里有一群小蝌蚪。", "lessons": ["7 青蛙写诗"], "group": "阅读·下", "color": "#18B99A", "strokes": 6}, {"ch": "和", "py": "hé", "emoji": "🤝", "mean": "和", "words": ["和好", "温和", "和平"], "sent": "你和我。", "lessons": ["7 青蛙写诗"], "group": "阅读·下", "color": "#18B99A", "strokes": 8}, {"ch": "做", "py": "zuò", "emoji": "🛠️", "mean": "做", "words": ["做事", "做工", "做作业"], "sent": "青蛙在写诗。", "lessons": ["7 青蛙写诗"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "也", "py": "yě", "emoji": "➕", "mean": "也", "words": ["也是", "也好"], "sent": "我也想去。", "lessons": ["7 青蛙写诗"], "group": "阅读·下", "color": "#18B99A", "strokes": 3}, {"ch": "办", "py": "bàn", "emoji": "📋", "mean": "办", "words": ["办法", "办公", "办事"], "sent": "我想了个办法。", "lessons": ["7 青蛙写诗"], "group": "阅读·下", "color": "#18B99A", "strokes": 4}, {"ch": "到", "py": "dào", "emoji": "🎯", "mean": "到", "words": ["到家", "来到", "到处"], "sent": "春天到了。", "lessons": ["7 青蛙写诗"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "又", "py": "yòu", "emoji": "🔁", "mean": "又", "words": ["又来了", "又大又圆"], "sent": "又下雨了。", "lessons": ["7 青蛙写诗"], "group": "阅读·下", "color": "#18B99A", "strokes": 2}, {"ch": "才", "py": "cái", "emoji": "🤏", "mean": "才", "words": ["刚才", "才能", "人才"], "sent": "天亮了才起床。", "lessons": ["7 青蛙写诗"], "group": "阅读·下", "color": "#18B99A", "strokes": 3}, {"ch": "能", "py": "néng", "emoji": "⚡", "mean": "能", "words": ["能干", "可能", "不能"], "sent": "我能自己穿衣服。", "lessons": ["7 青蛙写诗"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "爷", "py": "yé", "emoji": "👴", "mean": "爷爷", "words": ["爷爷", "老大爷"], "sent": "爷爷给我讲故事。", "lessons": ["语文园地七"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "奶", "py": "nǎi", "emoji": "👵", "mean": "奶奶", "words": ["奶奶", "牛奶"], "sent": "早上我喝牛奶。", "lessons": ["语文园地七"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "叔", "py": "shū", "emoji": "👨", "mean": "叔叔", "words": ["叔叔", "表叔"], "sent": "叔叔是警察。", "lessons": ["语文园地七"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "姐", "py": "jiě", "emoji": "👧", "mean": "姐姐", "words": ["姐姐", "大姐", "表姐"], "sent": "姐姐教我写字。", "lessons": ["语文园地七"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "妹", "py": "mèi", "emoji": "👧", "mean": "妹妹", "words": ["妹妹", "姐妹", "表妹"], "sent": "妹妹比我小。", "lessons": ["语文园地七"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "比", "py": "bǐ", "emoji": "⚖️", "mean": "比较", "words": ["比赛", "对比", "比一比"], "sent": "比一比谁的尾巴长。", "lessons": ["8 比尾巴"], "group": "阅读·下", "color": "#18B99A", "strokes": 4}, {"ch": "尾", "py": "wěi", "emoji": "🐕", "mean": "尾巴", "words": ["尾巴", "结尾"], "sent": "松鼠的尾巴像伞。", "lessons": ["8 比尾巴"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "巴", "py": "bā", "emoji": "🐒", "mean": "尾巴", "words": ["尾巴", "下巴"], "sent": "猴子的尾巴长。", "lessons": ["8 比尾巴"], "group": "阅读·下", "color": "#18B99A", "strokes": 4}, {"ch": "谁", "py": "shuí", "emoji": "❓", "mean": "谁", "words": ["是谁", "谁的"], "sent": "谁的尾巴最好看？", "lessons": ["8 比尾巴"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "长", "py": "cháng / zhǎng", "emoji": "📏", "mean": "长短；长大", "words": ["很长", "长短", "长大"], "sent": "猴子的尾巴长。", "lessons": ["8 比尾巴"], "group": "阅读·下", "color": "#18B99A", "strokes": 4}, {"ch": "短", "py": "duǎn", "emoji": "📐", "mean": "短", "words": ["短小", "长短", "短裤"], "sent": "兔子的尾巴短。", "lessons": ["8 比尾巴"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "把", "py": "bǎ", "emoji": "🤲", "mean": "把", "words": ["一把", "火把", "把门"], "sent": "把门关上。", "lessons": ["8 比尾巴"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "伞", "py": "sǎn", "emoji": "☂️", "mean": "伞", "words": ["雨伞", "打伞", "伞兵"], "sent": "下雨要打伞。", "lessons": ["8 比尾巴"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "兔", "py": "tù", "emoji": "🐰", "mean": "兔子", "words": ["兔子", "白兔", "兔尾"], "sent": "小白兔爱吃萝卜。", "lessons": ["8 比尾巴"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "最", "py": "zuì", "emoji": "🏆", "mean": "最", "words": ["最好", "最大", "最多"], "sent": "孔雀的尾巴最好看。", "lessons": ["8 比尾巴"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "公", "py": "gōng", "emoji": "🐓", "mean": "公", "words": ["公鸡", "公园", "公众"], "sent": "公鸡喔喔叫。", "lessons": ["8 比尾巴"], "group": "阅读·下", "color": "#18B99A", "strokes": 4}, {"ch": "喝", "py": "hē", "emoji": "🥤", "mean": "喝", "words": ["喝水", "喝汤"], "sent": "多喝水身体好。", "lessons": ["9 明天要远足"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "只", "py": "zhǐ", "emoji": "👉", "mean": "只", "words": ["只有", "只是", "一只"], "sent": "这里只有一朵花。", "lessons": ["9 明天要远足"], "group": "阅读·下", "color": "#18B99A", "strokes": 5}, {"ch": "处", "py": "chù", "emoji": "📍", "mean": "地方", "words": ["到处", "住处", "远处"], "sent": "到处是红色的花。", "lessons": ["9 明天要远足"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "找", "py": "zhǎo", "emoji": "🔍", "mean": "找", "words": ["找到", "寻找"], "sent": "我在找我的铅笔。", "lessons": ["9 明天要远足"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "许", "py": "xǔ", "emoji": "✅", "mean": "许多", "words": ["许多", "也许", "许可"], "sent": "许多花开了。", "lessons": ["9 明天要远足"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "石", "py": "shí", "emoji": "🪨", "mean": "石头", "words": ["石头", "石子", "岩石"], "sent": "沙滩上有小石子。", "lessons": ["9 明天要远足"], "group": "阅读·下", "color": "#18B99A", "strokes": 5}, {"ch": "出", "py": "chū", "emoji": "🚪", "mean": "出", "words": ["出来", "出去", "日出"], "sent": "太阳出来了。", "lessons": ["9 明天要远足"], "group": "阅读·下", "color": "#18B99A", "strokes": 5}, {"ch": "法", "py": "fǎ", "emoji": "💡", "mean": "办法", "words": ["办法", "方法", "加法"], "sent": "我想了个好办法。", "lessons": ["9 明天要远足"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "放", "py": "fàng", "emoji": "🎈", "mean": "放", "words": ["放学", "放下", "开放"], "sent": "放学了，我们回家。", "lessons": ["9 明天要远足"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "进", "py": "jìn", "emoji": "➡️", "mean": "进", "words": ["进去", "进来", "前进"], "sent": "请进来坐。", "lessons": ["9 明天要远足"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "高", "py": "gāo", "emoji": "🏔️", "mean": "高", "words": ["高大", "高兴", "很高"], "sent": "天安门真高。", "lessons": ["9 明天要远足"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "点", "py": "diǎn", "emoji": "💧", "mean": "点", "words": ["一点", "雨点", "早点"], "sent": "雨点儿落下来。", "lessons": ["10 大还是小"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "彩", "py": "cǎi", "emoji": "🌈", "mean": "彩色", "words": ["彩色", "彩虹", "云彩"], "sent": "雨后有彩虹。", "lessons": ["10 大还是小"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "半", "py": "bàn", "emoji": "🌗", "mean": "一半", "words": ["一半", "半天", "半个"], "sent": "半个西瓜。", "lessons": ["10 大还是小"], "group": "阅读·下", "color": "#18B99A", "strokes": 5}, {"ch": "空", "py": "kōng", "emoji": "☁️", "mean": "天空", "words": ["天空", "空中", "空气"], "sent": "天空蓝蓝的。", "lessons": ["10 大还是小"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "问", "py": "wèn", "emoji": "❓", "mean": "问", "words": ["问好", "提问", "问路"], "sent": "我要问老师一个问题。", "lessons": ["10 大还是小"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "回", "py": "huí", "emoji": "↩️", "mean": "回", "words": ["回家", "回来", "回答"], "sent": "放学我就回家。", "lessons": ["10 大还是小"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "答", "py": "dá", "emoji": "💬", "mean": "回答", "words": ["回答", "答案", "答对"], "sent": "我举手回答问题。", "lessons": ["10 大还是小"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "方", "py": "fāng", "emoji": "🟦", "mean": "方向", "words": ["方向", "地方", "四方"], "sent": "这个地方真美。", "lessons": ["10 大还是小"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "久", "py": "jiǔ", "emoji": "⏰", "mean": "久", "words": ["很久", "长久", "久远"], "sent": "雨下了很久。", "lessons": ["10 大还是小"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "更", "py": "gèng", "emoji": "⬆️", "mean": "更", "words": ["更好", "更多", "更高"], "sent": "今天比昨天更冷。", "lessons": ["10 大还是小"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "牛", "py": "niú", "emoji": "🐄", "mean": "牛", "words": ["水牛", "小牛", "牛奶"], "sent": "牛在田里吃草。", "lessons": ["语文园地八"], "group": "阅读·下", "color": "#18B99A", "strokes": 4}, {"ch": "羊", "py": "yáng", "emoji": "🐑", "mean": "羊", "words": ["小羊", "山羊", "羊毛"], "sent": "草原上有很多羊。", "lessons": ["语文园地八"], "group": "阅读·下", "color": "#18B99A", "strokes": 6}, {"ch": "爪", "py": "zhuǎ", "emoji": "🐾", "mean": "爪子", "words": ["爪子", "鸡爪", "鹰爪"], "sent": "小猫的爪子尖尖的。", "lessons": ["语文园地八"], "group": "阅读·下", "color": "#18B99A", "strokes": 4}, {"ch": "元", "py": "yuán", "emoji": "🧧", "mean": "元旦", "words": ["元旦", "元宵", "一元"], "sent": "元旦放假一天。", "lessons": ["语文园地八"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "拼", "py": "pīn", "emoji": "🧩", "mean": "拼", "words": ["拼音", "拼图", "拼接"], "sent": "我会拼拼音了。", "lessons": ["语文园地八"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}, {"ch": "音", "py": "yīn", "emoji": "🎵", "mean": "声音", "words": ["声音", "拼音", "音乐"], "sent": "音乐课真好听。", "lessons": ["语文园地八"], "group": "阅读·下", "color": "#18B99A", "strokes": 0}];
+const GROUPS = [["识字·上", ["1 天地人", "2 金木水火土", "3 口耳目", "4 日月水火", "语文园地一"], "#FF8A3D"], ["汉语拼音", ["3 b p m f", "4 d t n l", "语文园地二", "5 g k h", "6 j q x", "7 z c s", "8 zh ch sh r", "9 ai ei ui", "语文园地三", "10 ao ou iu", "11 ie üe er", "12 an en in un ün", "13 ang eng ing ong", "14 复习课", "语文园地四"], "#FF6B9D"], ["阅读·上", ["1 秋天", "2 江南", "3 课文", "4 四季", "语文园地五"], "#3D8BFF"], ["识字·下", ["5 对韵歌", "6 日月明", "7 大小多少", "8 升国旗", "语文园地六"], "#8E6BFF"], ["阅读·下", ["5 小小的船", "6 影子", "7 青蛙写诗", "语文园地七", "8 比尾巴", "9 明天要远足", "10 大还是小", "语文园地八"], "#18B99A"]];
+const KEY = "yinianji-shizi-daka-v1";
+
+let done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+let filter = "all";
+let kw = "";
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function speak(text){
+  if(!window.speechSynthesis){ alert("当前浏览器不支持朗读"); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "zh-CN"; u.rate = .85;
+  speechSynthesis.speak(u);
+}
+
+function cardHTML(d){
+  const isW = d.strokes > 0;
+  const multi = d.py.includes("/");
+  const lessons = d.lessons.map(esc).join(" · ");
+  return `
+  <div class="card ${done.has(d.ch) ? "done" : ""}" data-ch="${esc(d.ch)}" style="--c:${d.color}">
+    <div class="top" style="background:${d.color}"></div>
+    <div class="head">
+      <div class="lesson">${lessons}</div>
+      <button class="star" title="学会啦">⭐</button>
+    </div>
+    <div class="py" title="点击显示拼音">${esc(d.py)}</div>
+    <div class="box ${isW ? "mi" : ""}">
+      ${isW ? '<svg class="diag" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#F2B79A" stroke-width="1" stroke-dasharray="3 3"/><line x1="100" y1="0" x2="0" y2="100" stroke="#F2B79A" stroke-width="1" stroke-dasharray="3 3"/></svg>' : ""}
+      <span class="hz">${esc(d.ch)}</span>
+    </div>
+    <div class="emoji">${d.emoji}${multi ? '<span class="multi" title="多音字，两个读音都要会">多音</span>' : ""}</div>
+    <div class="mean">${esc(d.mean)}</div>
+    <div class="words">${d.words.map(w => `<span>${esc(w)}</span>`).join("")}</div>
+    <div class="sent">${esc(d.sent)}</div>
+    <div class="foot">
+      ${isW ? `<span class="tag w">会写 · ${d.strokes}画</span>` : `<span style="font-size:11px;color:#B5A99B">认读</span>`}
+      <button class="spk" title="朗读">🔊</button>
+    </div>
+  </div>`;
+}
+
+function render(){
+  const list = $("#list");
+  let items = DATA.filter(d => {
+    if(filter === "write") return d.strokes > 0;
+    if(filter !== "all" && d.group !== filter) return false;
+    if(kw){
+      const k = kw.toLowerCase();
+      return d.ch.includes(k) || d.py.toLowerCase().includes(k) ||
+             d.words.some(w => w.includes(k)) || d.mean.includes(k) || d.sent.includes(k);
+    }
+    return true;
+  });
+
+  if(!items.length){ list.innerHTML = ""; $("#empty").style.display = "block"; return; }
+  $("#empty").style.display = "none";
+
+  if(filter === "all" && !kw){
+    // 按分组展示
+    let html = "";
+    GROUPS.forEach(([gname, lessons, color]) => {
+      const arr = items.filter(d => d.group === gname);
+      if(!arr.length) return;
+      html += `<div class="group-title"><span class="dot" style="background:${color}"></span>${esc(gname)}
+               <small>${arr.length} 个字</small></div><div class="grid">${arr.map(cardHTML).join("")}</div>`;
+    });
+    list.innerHTML = html;
+  } else {
+    list.innerHTML = `<div class="grid">${items.map(cardHTML).join("")}</div>`;
+  }
+  updateProgress();
+}
+
+function updateProgress(){
+  const total = DATA.length;
+  const n = done.size;
+  $("#barFill").style.width = (n / total * 100) + "%";
+  $("#barLabel").textContent = n === 0
+    ? "点击卡片右上角的 ⭐ 打卡，学会一个字就点亮一颗星！"
+    : `已掌握 ${n} / ${total} 个字（${Math.round(n / total * 100)}%）` + (n === total ? " 🎉 全部通关，太棒啦！" : "");
+  $("#totalBadge").textContent = `识字 ${total} 字 · 会写 ${DATA.filter(d => d.strokes > 0).length} 字`;
+  $("#stats").textContent = "人教统编版 · 上册识字表 + 写字表";
+}
+
+function toggleDone(ch){
+  if(done.has(ch)) done.delete(ch); else done.add(ch);
+  localStorage.setItem(KEY, JSON.stringify([...done]));
+  const el = document.querySelector(`.card[data-ch="${CSS.escape(ch)}"]`);
+  if(el) el.classList.toggle("done", done.has(ch));
+  updateProgress();
+}
+
+function showBig(d){
+  const isW = d.strokes > 0;
+  $("#bigCard").innerHTML = `
+    <button class="close">×</button>
+    <div class="py">${esc(d.py)}</div>
+    <div class="box ${isW ? "mi" : ""}">
+      ${isW ? '<svg class="diag" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#F2B79A" stroke-width="1" stroke-dasharray="3 3"/><line x1="100" y1="0" x2="0" y2="100" stroke="#F2B79A" stroke-width="1" stroke-dasharray="3 3"/></svg>' : ""}
+      <span class="hz">${esc(d.ch)}</span>
+    </div>
+    <div class="emoji">${d.emoji}</div>
+    <div class="mean">${esc(d.mean)}${isW ? ` · ${d.strokes}画` : ""}</div>
+    <div class="words">${d.words.map(w => `<span>${esc(w)}</span>`).join("")}</div>
+    <div class="sent" style="--c:${d.color}">${esc(d.sent)}</div>
+    <button class="btn pri" id="bigSpeak">🔊 听一听</button>`;
+  $("#mask").classList.add("show");
+  $("#bigCard .close").onclick = () => $("#mask").classList.remove("show");
+  $("#bigSpeak").onclick = () => speak(`${d.ch}，${d.words.join("，")}。${d.sent}`);
+}
+
+// 事件委托
+document.addEventListener("click", (e) => {
+  const star = e.target.closest(".star");
+  if(star){ e.stopPropagation(); toggleDone(star.closest(".card").dataset.ch); return; }
+  const spk = e.target.closest(".spk");
+  if(spk){
+    e.stopPropagation();
+    const d = DATA.find(x => x.ch === spk.closest(".card").dataset.ch);
+    speak(`${d.ch}，${d.words.join("，")}。${d.sent}`);
+    return;
+  }
+  const card = e.target.closest(".card");
+  if(card){ showBig(DATA.find(x => x.ch === card.dataset.ch)); }
+});
+
+// 拼音/汉字遮挡自测
+document.addEventListener("click", (e) => {
+  if(e.target.classList.contains("py")) e.target.style.color = e.target.style.color === "transparent" ? "" : "transparent";
+  if(e.target.classList.contains("hz")) e.target.style.color = e.target.style.color === "transparent" ? "" : "transparent";
+});
+
+$("#mask").addEventListener("click", (e) => { if(e.target.id === "mask") $("#mask").classList.remove("show"); });
+
+// 工具栏
+document.querySelectorAll(".chip[data-filter]").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); filter = b.dataset.filter; render();
+});
+const gc = $("#groupChips");
+GROUPS.forEach(([gname, , color]) => {
+  const b = document.createElement("button");
+  b.className = "chip g"; b.dataset.filter = gname; b.style.color = color; b.textContent = gname;
+  b.onclick = () => {
+    document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); filter = gname; render();
+  };
+  gc.appendChild(b);
+});
+$("#search").oninput = (e) => { kw = e.target.value.trim(); render(); };
+$("#btnPy").onclick = (e) => { document.body.classList.toggle("hide-py"); e.target.classList.toggle("act"); };
+$("#btnHz").onclick = (e) => { document.body.classList.toggle("hide-hz"); e.target.classList.toggle("act"); };
+$("#btnRand").onclick = () => showBig(DATA[Math.floor(Math.random() * DATA.length)]);
+$("#btnPrint").onclick = () => window.print();
+$("#btnReset").onclick = () => {
+  if(confirm("确定清空所有打卡记录吗？")){ done.clear(); localStorage.removeItem(KEY); render(); }
+};
+
+render();
+</script>
+</body>
+</html>
